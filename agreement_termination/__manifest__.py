@@ -12,7 +12,7 @@
     "website": "https://github.com/OCA/agreement",
     "category": "Partner",
     "license": "AGPL-3",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "depends": ["agreement"],
     "excludes": ["agreement_legal"],
     "data": [
