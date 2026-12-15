@@ -125,22 +125,6 @@ Go to *Agreements > Configuration > Settings* (Manager role required).
 -  *Connections* lets you install the modules linking agreements to
    projects, sales, rebates and products.
 
-Agreements of contacts on the partner form
-------------------------------------------
-
-By default, the *Agreements* smart button on the partner form only shows
-the agreements linked directly to that partner. To also show the
-agreements of its contacts on a company, go to *Agreements >
-Configuration > Settings* and check *Show Agreements of Child Contacts*
-in *Advanced Features*.
-
-The smart button of a company then counts and opens its own agreements
-and the agreements of all its contacts. The smart button of a contact
-still shows only the agreements of that contact.
-
-The setting is stored in the system parameter
-``agreement.partner_show_child_agreements`` (``True`` or ``False``).
-
 Agreement types
 ---------------
 
@@ -165,32 +149,36 @@ Create an agreement
    for agreements with suppliers. If you select an *Agreement Type*, the
    domain of the type is applied; you can still change it.
 5. Enter the *Signature Date*, *Start Date* and *End Date*.
-6. In a multi-company setup, check the *Company* of the agreement.
+6. Check the *Responsible*: the internal user in charge of the
+   agreement, for example the one who follows its renewal. It is set to
+   the user who creates the agreement and can be changed or emptied.
+   Only internal users can be selected, not portal users.
+7. In a multi-company setup, check the *Company* of the agreement.
 
 .. image:: https://raw.githubusercontent.com/OCA/agreement/19.0/agreement/static/description/screenshot_form.png
    :alt: Agreement form
 
-Changes to the code, name, partner, domain and dates are tracked in the
-chatter, where you can also log notes, send messages and schedule
-activities.
+Changes to the code, name, partner, responsible, domain and dates are
+tracked in the chatter, where you can also log notes, send messages and
+schedule activities.
 
 Find agreements
 ---------------
 
 The agreement list can be searched by name or code and by partner. The
+*My Agreements* filter shows the agreements you are responsible for. The
 *Sale* and *Purchase* filters restrict the list to one domain, and the
 *Archived* filter shows archived agreements. Group the list by partner,
-commercial entity, signature date or domain. The *Commercial Entity*
-column is optional and can be shown from the column selector.
+responsible, commercial entity, signature date or domain. The
+*Commercial Entity* column is optional and can be shown from the column
+selector.
 
 .. image:: https://raw.githubusercontent.com/OCA/agreement/19.0/agreement/static/description/screenshot_list.png
    :alt: Agreement list grouped by commercial entity
 
 On the partner form, the *Agreements* smart button shows the number of
 agreements linked directly to that partner and opens them. A new
-agreement created from there is pre-filled with the partner. The smart
-button can also include the agreements of the partner's contacts, see
-*Configuration*.
+agreement created from there is pre-filled with the partner.
 
 .. image:: https://raw.githubusercontent.com/OCA/agreement/19.0/agreement/static/description/screenshot_partner.png
    :alt: Agreements smart button on the partner form
