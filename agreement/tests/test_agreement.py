@@ -36,6 +36,16 @@ class TestAgreement(TransactionCase):
         display_name = self.agreement.display_name
         self.assertEqual(display_name, f"[{self.agreement.code}] {self.agreement.name}")
 
+    def test_compute_formatted_display_name(self):
+        agreement = self.agreement.with_context(formatted_display_name=True)
+        self.assertEqual(agreement.display_name, f"[{agreement.code}] {agreement.name}")
+        agreement.partner_id = self.env["res.partner"].create({"name": "Test partner"})
+        self.assertEqual(
+            agreement.display_name,
+            f"[{agreement.code}] {agreement.name} \t "
+            f"--{agreement.partner_id.display_name}--",
+        )
+
     def test_copy(self):
         agreement1 = self.agreement.copy(default={"code": "Test Code"})
         agreement2 = self.agreement.copy()

@@ -76,10 +76,16 @@ class Agreement(models.Model):
             else:
                 rec.domain = "sale"
 
-    @api.depends("code", "name")
+    @api.depends("code", "name", "partner_id.display_name")
+    @api.depends_context("formatted_display_name")
     def _compute_display_name(self):
+        formatted = self.env.context.get("formatted_display_name")
         for rec in self:
-            rec.display_name = f"[{rec.code}] {rec.name}"
+            name = f"[{rec.code}] {rec.name}"
+            if formatted and rec.partner_id:
+                # Rendered in gray behind the name in many2one dropdowns
+                name = f"{name} \t --{rec.partner_id.display_name}--"
+            rec.display_name = name
 
     def copy(self, default=None):
         """Always assign a value for code because is required"""

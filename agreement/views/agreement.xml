@@ -73,6 +73,10 @@
                 <field name="commercial_partner_id" optional="hide" />
                 <field name="code" />
                 <field name="name" />
+                <field
+                    name="agreement_type_id"
+                    groups="agreement.group_use_agreement_type"
+                />
                 <field name="signature_date" />
                 <field name="start_date" />
                 <field name="end_date" />
@@ -92,6 +96,10 @@
                     string="Name or Number"
                 />
                 <field name="partner_id" />
+                <field
+                    name="agreement_type_id"
+                    groups="agreement.group_use_agreement_type"
+                />
                 <separator />
                 <filter name="sale" string="Sale" domain="[('domain', '=', 'sale')]" />
                 <filter
@@ -115,6 +123,12 @@
                         name="commercial_partner_groupby"
                         string="Commercial Entity"
                         context="{'group_by': 'commercial_partner_id'}"
+                    />
+                    <filter
+                        name="agreement_type_groupby"
+                        string="Agreement Type"
+                        context="{'group_by': 'agreement_type_id'}"
+                        groups="agreement.group_use_agreement_type"
                     />
                     <filter
                         name="signature_date_groupby"
